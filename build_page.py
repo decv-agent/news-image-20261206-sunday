@@ -73,6 +73,13 @@ def scene(d, key, x, y, w, h, colour):
         for wx in (.08, .54):
             d.ellipse([bx + w * wx, by + 16 * S2, bx + w * wx + 26 * S2, by + 42 * S2], fill=(15, 15, 15))
         d.rectangle([bx - 6 * S2, by + 2 * S2, bx + 10 * S2, by + 22 * S2], fill=RED)
+        # chequered flag: the finale is decided
+        fx0, fy0, sq = x + w * .06, y + h * .1, 7 * S2
+        d.line([fx0, fy0, fx0, fy0 + 4 * sq], fill=(220, 215, 200), width=3 * S2)
+        for r in range(3):
+            for c in range(4):
+                col = (240, 238, 230) if (r + c) % 2 == 0 else (20, 20, 22)
+                d.rectangle([fx0 + c * sq, fy0 + r * sq, fx0 + (c + 1) * sq, fy0 + (r + 1) * sq], fill=col)
     elif key == "jet":
         d.rectangle([x, y + h * .66, x + w, y + h], fill=(38, 90, 130))
         d.polygon([(x + w * .18, cy), (x + w * .62, cy - 10 * S2), (x + w * .78, cy + 2 * S2),
@@ -184,7 +191,7 @@ def main():
 
     y = 30 * S2
     f = font(SANS_B, 15)
-    t = "THE WORLD IN ONE PAGE  ·  MID-SUNDAY EDITION · WIRES TO 09:45 GMT"
+    t = "THE WORLD IN ONE PAGE  ·  FINAL EDITION · WIRES TO 15:00 GMT"
     d.text(((W - d.textlength(t, font=f)) / 2, y), t, font=f, fill=GREY)
     y += 30 * S2
     f = font(SERIF_B, 47)
@@ -304,7 +311,7 @@ def main():
     y = max(yy, y + len(S.TIMELINE) * 11.5 * S2) + 7 * S2
 
     f = font(SANS, 9)
-    t = "Sources: Reuters, AP, CNN, Xinhua/CCTV, Formula1.com/FIA, FIDE and named outlets inline. Region colours match the chips on every story."
+    t = "Sources: Reuters, AP, CNN, Xinhua/CCTV, Autosport/FIA, FIDE and named outlets inline. Region colours match the chips on every story."
     d.text((M, y), t, font=f, fill=GREY)
 
     out = img.resize((1024, 1024), Image.LANCZOS)
