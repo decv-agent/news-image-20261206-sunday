@@ -123,6 +123,46 @@ def scene(d, key, x, y, w, h, colour):
             yy = y + h * (.3 + i * .2)
             d.arc([x + w * .08, yy - h * .16, x + w * .92, yy + h * .16], 0, 180, fill=(70, 160, 200), width=6 * S2)
         d.ellipse([x + w * .74, y + h * .1, x + w * .74 + 24 * S2, y + h * .1 + 24 * S2], fill=(250, 190, 80))
+    elif key == "strike":
+        for sx, sy in ((.12, .18), (.3, .1), (.62, .14), (.84, .22), (.48, .26)):
+            d.ellipse([x + w * sx, y + h * sy, x + w * sx + 4 * S2, y + h * sy + 4 * S2], fill=(240, 238, 225))
+        d.rectangle([x + w * .06, y + h * .58, x + w * .3, y + h], fill=(44, 48, 60))
+        d.rectangle([x + w * .62, y + h * .5, x + w * .94, y + h], fill=(44, 48, 60))
+        for i in range(3):
+            d.rectangle([x + w * (.12 + i * .06), y + h * .7, x + w * (.15 + i * .06), y + h * .78], fill=(250, 200, 90))
+            d.rectangle([x + w * (.68 + i * .07), y + h * .64, x + w * (.71 + i * .07), y + h * .72], fill=(250, 200, 90))
+        bx, by, br = x + w * .46, y + h * .42, h * .3
+        for k in range(8):
+            import math
+            a = k * math.pi / 4
+            d.polygon([(bx - 6 * S2, by), (bx + br * math.cos(a), by + br * math.sin(a)),
+                       (bx + 6 * S2, by)], fill=(240, 120, 30))
+        d.ellipse([bx - 11 * S2, by - 11 * S2, bx + 11 * S2, by + 11 * S2], fill=(252, 210, 90))
+        d.polygon([(x + w * .16, y + h * .3), (x + w * .26, y + h * .26), (x + w * .22, y + h * .34)], fill=(225, 228, 232))
+    elif key == "plant":
+        d.rectangle([x + w * .1, y + h * .52, x + w * .52, y + h * .92], fill=(90, 96, 108))
+        d.rectangle([x + w * .16, y + h * .22, x + w * .24, y + h * .52], fill=(110, 116, 128))
+        d.rectangle([x + w * .34, y + h * .3, x + w * .42, y + h * .52], fill=(110, 116, 128))
+        d.rectangle([x + w * .56, y + h * .64, x + w * .9, y + h * .92], fill=(70, 76, 90))
+        for i in range(4):
+            d.rectangle([x + w * (.16 + i * .09), y + h * .66, x + w * (.2 + i * .09), y + h * .74], fill=(250, 200, 90))
+        for i, fx in enumerate((.2, .38, .68)):
+            fh = h * (.3 - .05 * i)
+            d.polygon([(x + w * fx - 8 * S2, y + h * .3), (x + w * fx, y + h * .3 - fh),
+                       (x + w * fx + 8 * S2, y + h * .3)], fill=(240, 120, 30) if i != 1 else (250, 190, 60))
+        d.ellipse([x + w * .58, y + h * .18, x + w * .7, y + h * .34], fill=(150, 150, 155))
+        d.ellipse([x + w * .68, y + h * .1, x + w * .82, y + h * .26], fill=(170, 170, 175))
+    elif key == "search":
+        d.rectangle([x, y + h * .58, x + w, y + h], fill=(38, 90, 130))
+        for i in range(3):
+            yy = y + h * (.66 + i * .1)
+            d.arc([x + w * .06, yy - h * .08, x + w * .94, yy + h * .08], 0, 180, fill=(150, 200, 230), width=3 * S2)
+        d.polygon([(x + w * .3, y + h * .3), (x + w * .62, y + h * .24), (x + w * .7, y + h * .3),
+                   (x + w * .4, y + h * .38)], fill=(225, 228, 232))
+        d.polygon([(x + w * .46, y + h * .32), (x + w * .4, y + h * .46), (x + w * .56, y + h * .36)], fill=(190, 196, 204))
+        d.polygon([(x + w * .32, y + h * .29), (x + w * .29, y + h * .18), (x + w * .38, y + h * .26)], fill=(190, 196, 204))
+        d.ellipse([cx - 14 * S2, y + h * .62, cx + 14 * S2, y + h * .62 + 20 * S2], outline=(250, 200, 70), width=3 * S2)
+        d.line([cx + 10 * S2, y + h * .62 + 16 * S2, cx + 22 * S2, y + h * .62 + 28 * S2], fill=(250, 200, 70), width=4 * S2)
     d.rectangle([x, y, x + w, y + h], outline=RULE, width=2 * S2)
 
 
@@ -144,7 +184,7 @@ def main():
 
     y = 30 * S2
     f = font(SANS_B, 15)
-    t = "THE WORLD IN ONE PAGE  ·  WIRES EDITION"
+    t = "THE WORLD IN ONE PAGE  ·  MID-SUNDAY EDITION · WIRES TO 09:45 GMT"
     d.text(((W - d.textlength(t, font=f)) / 2, y), t, font=f, fill=GREY)
     y += 30 * S2
     f = font(SERIF_B, 47)
@@ -169,7 +209,7 @@ def main():
         fl = font(SANS, 9.5)
         for j, ln in enumerate(wrap(d, lab, fl, sw - 10 * S2)):
             d.text((x + (sw - d.textlength(ln, font=fl)) / 2, y + 30 * S2 + j * 12 * S2), ln, font=fl, fill=INK)
-    y += 56 * S2
+    y += 52 * S2
     d.line([M, y, W - M, y], fill=INK, width=2 * S2)
     y += 12 * S2
 
@@ -178,8 +218,8 @@ def main():
     hh = 232 * S2
     for i, (reg, cert, head, dek, key) in enumerate(S.HEROES):
         x = M + i * (hw + 14 * S2)
-        scene(d, key, x, y, hw, 80 * S2, S.REGIONS[reg])
-        cy = y + 88 * S2
+        scene(d, key, x, y, hw, 94 * S2, S.REGIONS[reg])
+        cy = y + 102 * S2
         chip(d, x, cy, reg, cert)
         cy += 26 * S2
         fh = font(SERIF_B, 21)
@@ -187,7 +227,7 @@ def main():
             d.text((x, cy), ln, font=fh, fill=INK)
             cy += 25 * S2
         fd = font(SANS, 10)
-        for ln in wrap(d, dek, fd, hw)[:5]:
+        for ln in wrap(d, dek, fd, hw)[:4]:
             d.text((x, cy), ln, font=fd, fill=(50, 48, 44))
             cy += 13 * S2
     y += hh
@@ -196,12 +236,12 @@ def main():
 
     # mediums: 4x2
     mw = (W - 2 * M - 3 * 12 * S2) / 4
-    mh = 137 * S2
+    mh = 143 * S2
     for i, (reg, cert, head, dek, key) in enumerate(S.MEDIUMS):
         x = M + (i % 4) * (mw + 12 * S2)
         yy = y + (i // 4) * (mh + 8 * S2)
-        scene(d, key, x, yy, mw, 38 * S2, S.REGIONS[reg])
-        cy = yy + 44 * S2
+        scene(d, key, x, yy, mw, 44 * S2, S.REGIONS[reg])
+        cy = yy + 50 * S2
         chip(d, x, cy, reg, cert)
         cy += 25 * S2
         fh = font(SERIF_B, 14.5)
@@ -219,7 +259,7 @@ def main():
     # briefs in two columns, numbered
     f = font(SANS_B, 13)
     d.text((M, y), "THE REST OF SUNDAY — BRIEFS", font=f, fill=RED)
-    y += 22 * S2
+    y += 18 * S2
     bw = (W - 2 * M - 16 * S2) / 2
     fb = font(SANS, 8.5)
     fbn = font(SANS_B, 9)
@@ -232,8 +272,8 @@ def main():
         lines = wrap(d, f"{i + 12}. {text}", fb, bw - 14 * S2)
         for ln in lines[:2]:
             d.text((x + 14 * S2, yy), ln, font=fb, fill=INK)
-            yy += 9.5 * S2
-        col_y[c] = yy + 2 * S2
+            yy += 9 * S2
+        col_y[c] = yy + 1 * S2
     y = max(col_y) + 6 * S2
 
     # timeline + date check side by side
@@ -243,25 +283,25 @@ def main():
     f = font(SANS_B, 12)
     d.text((M, y), "SUNDAY IN GMT", font=f, fill=RED)
     d.text((M + tw_ + 16 * S2, y), "DATE CHECK", font=f, fill=RED)
-    y += 20 * S2
+    y += 17 * S2
     ft = font(SANS, 10)
     ftn = font(SANS_B, 10)
     yy = y
     for tm, ev in S.TIMELINE:
         d.text((M, yy), tm, font=ftn, fill=INK)
         d.text((M + 52 * S2, yy), ev, font=ft, fill=INK)
-        yy += 12.5 * S2
+        yy += 11.5 * S2
     dx = M + tw_ + 16 * S2
     dw = W - M - dx
     dc_lines = []
     for ln in S.DATE_CHECK:
         dc_lines.extend(wrap(d, ln, ft, dw - 8 * S2))
-    d.rectangle([dx - 6 * S2, y - 4 * S2, W - M, y + len(dc_lines) * 12 * S2 + 10 * S2], outline=RED, width=2 * S2)
+    d.rectangle([dx - 6 * S2, y - 4 * S2, W - M, y + len(dc_lines) * 11 * S2 + 10 * S2], outline=RED, width=2 * S2)
     yy = y + 2 * S2
     for sub in dc_lines:
         d.text((dx, yy), sub, font=ft, fill=INK)
-        yy += 12 * S2
-    y = max(yy, y + len(S.TIMELINE) * 12.5 * S2) + 12 * S2
+        yy += 11 * S2
+    y = max(yy, y + len(S.TIMELINE) * 11.5 * S2) + 7 * S2
 
     f = font(SANS, 9)
     t = "Sources: Reuters, AP, CNN, Xinhua/CCTV, Formula1.com/FIA, FIDE and named outlets inline. Region colours match the chips on every story."
